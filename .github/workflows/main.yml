@@ -3,7 +3,7 @@ on:
     workflow_dispatch:
     schedule:
         #9:00am everyday
-        - cron: "50 13 * * *"
+        - cron: "0 9 * * *"
 
 jobs:
     Scrape:
@@ -19,15 +19,16 @@ jobs:
               with:
                 python-version: "3.9"
             
-            - name: Install depenedncies
+            - name: Install dependencies
               run: pip install requests beautifulsoup4
             
             #run the script
             - name: Run scraping script
               run: python scrape.py
             
-            - name: commit files
-              run: amazon_price_of_rice.ipynb
+            # - name: commit files
+            #   run: amazon_price_of_rice.ipynb
+              # run: python scrape.py
                 
             - name: Add and commit
               id: add_commit
